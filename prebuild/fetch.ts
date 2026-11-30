@@ -15,7 +15,9 @@ let raceResults: RaceResult[] = [];
 const sleep = (ms: number) => new Promise((res) => setTimeout(res, ms));
 
 const callAPI = async <T>(url: string): Promise<T> => {
-  const response = await fetch(url);
+  const response = await fetch(url, {
+    headers: { "User-Agent": `six-degrees-of-f1/1.0.0` },
+  });
   if (!response.ok) {
     throw new Error(`Request to ${url} failed: ${response.status} ${response.statusText}`);
   }
